@@ -9,7 +9,8 @@ import { attemptStartupAuthentication, formatAuthStatus } from './auth/startup-a
 
 // Load .env file only if it exists, and don't override existing environment variables
 // This ensures MCP configuration environment variables take precedence
-dotenv.config({ override: false });
+// quiet: true suppresses dotenv v17's console.log tip messages that corrupt stdio JSON
+dotenv.config({ override: false, quiet: true });
 
 class PegaDXMCPServer {
   constructor() {
